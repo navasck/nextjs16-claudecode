@@ -10,13 +10,11 @@ interface CartStore {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
-  getTotal: () => number;
-  getItemCount: () => number;
 }
 
 export const useCartStore = create<CartStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
       addItem: (item) =>
         set((state) => {
@@ -43,8 +41,6 @@ export const useCartStore = create<CartStore>()(
           ),
         })),
       clearCart: () => set({ items: [] }),
-      getTotal: () => get().items.reduce((total, item) => total + item.price * item.quantity, 0),
-      getItemCount: () => get().items.reduce((count, item) => count + item.quantity, 0),
     }),
     {
       name: 'cart-storage',

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Star, ShoppingCart } from 'lucide-react';
+import { toast } from 'sonner';
 import { Product } from '../../types';
 import { useCartStore } from '../../stores/cart';
 
@@ -15,12 +16,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    addItem({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.images[0],
-    });
+    addItem({ id: product.id, name: product.name, price: product.price, image: product.images[0] });
+    toast.success(`${product.name} added to cart`);
   };
 
   return (

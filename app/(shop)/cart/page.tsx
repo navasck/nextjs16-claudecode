@@ -3,10 +3,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Minus, Plus, Trash2 } from 'lucide-react';
-import { useCartStore } from '../../../stores/cart';
+import { useCartStore } from '@/stores/cart';
 
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, getTotal, clearCart } = useCartStore();
+  const items = useCartStore((state) => state.items);
+  const updateQuantity = useCartStore((state) => state.updateQuantity);
+  const removeItem = useCartStore((state) => state.removeItem);
+  const clearCart = useCartStore((state) => state.clearCart);
+  const total = useCartStore((state) =>
+    state.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  );
 
   if (items.length === 0) {
     return (
@@ -97,7 +103,7 @@ export default function CartPage() {
           <div className="space-y-2 mb-4">
             <div className="flex justify-between">
               <span>Subtotal ({items.length} items)</span>
-              <span>${getTotal().toFixed(2)}</span>
+              <span>${total.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Shipping</span>
@@ -105,14 +111,14 @@ export default function CartPage() {
             </div>
             <div className="flex justify-between">
               <span>Tax</span>
-              <span>${(getTotal() * 0.08).toFixed(2)}</span>
+              <span>${(total * 0.08).toFixed(2)}</span>
             </div>
           </div>
 
           <div className="border-t pt-4">
             <div className="flex justify-between text-lg font-semibold">
               <span>Total</span>
-              <span>${(getTotal() * 1.08).toFixed(2)}</span>
+              <span>${(total * 1.08).toFixed(2)}</span>
             </div>
           </div>
 
